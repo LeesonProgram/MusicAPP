@@ -1,0 +1,30 @@
+private List<MusicInfo> selectedMusicList; // 存储随机选取的音乐列表
+
+    public List<MusicInfo> getSelectedMusicList() {
+        return selectedMusicList;
+    }
+
+// 首次加载数据时，随机选择一个模块的音乐并存储
+if (currentPage == 1 && !homePageInfoList.isEmpty()) {
+    Random random = new Random();
+    int randomIndex = random.nextInt(homePageInfoList.size());
+    HomePageInfo randomModule = homePageInfoList.get(randomIndex);
+    selectedMusicList = randomModule.getMusicInfoList();
+}
+
+ImageView ivPlaylist1 = view.findViewById(R.id.ivPlaylist1);
+        ivPlaylist1.setOnClickListener(v -> {
+            FragmentManager fragmentManager = getActivity().getSupportFragmentManager();
+            MusicListDialogFragment musicListDialogFragment = (MusicListDialogFragment) fragmentManager.findFragmentByTag("MusicListDialogFragment");
+            if (musicListDialogFragment == null) {
+                musicListDialogFragment = new MusicListDialogFragment();
+            }
+
+            // 获取HomeFragment中的随机音乐列表
+            HomeFragment homeFragment = (HomeFragment) getParentFragment();
+            if (homeFragment != null) {
+                musicListDialogFragment.setMusicList(homeFragment.getSelectedMusicList());
+            }
+
+            musicListDialogFragment.show(fragmentManager, "MusicListDialogFragment");
+        });
